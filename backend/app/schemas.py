@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
+from uuid import uuid4
 from pydantic import BaseModel, Field
 
 
@@ -9,7 +10,7 @@ Scenario = Literal["unit_drift", "status_mapping_drift", "timestamp_role_drift",
 
 
 class FieldDefinition(BaseModel):
-    id: str
+    id: str = Field(default_factory=lambda: f"def-{uuid4().hex[:8]}")
     dataset: str
     field_name: str
     description: str
